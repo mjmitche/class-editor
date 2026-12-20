@@ -1,0 +1,21 @@
+# Copy this file to server.conf and fill it in. Keep the quotes.
+
+# The server's public IP address, from the Oracle page for your server
+SERVER_IP=""
+
+# The site's web address, without https://
+# With no web address of your own, use the IP address with dashes plus .sslip.io,
+# for example 34-82-10-5.sslip.io
+DOMAIN=""
+
+# Where you published this site's code (needed before students use it)
+SOURCE_URL=""
+
+# Name shown on the site. Don't use "Scratch": it's a trademark
+SITE_NAME="Block Workshop"
+
+# The key file made in step 2 of the guide
+SSH_KEY="$HOME/.ssh/class-editor"
+
+# The name you log in to the server with: ubuntu on Oracle, teacher on Google Cloud
+SSH_USER="ubuntu"
