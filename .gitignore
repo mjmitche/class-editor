@@ -1,0 +1,4 @@
+data/
+editor/
+.DS_Store
+deploy/server.conf
