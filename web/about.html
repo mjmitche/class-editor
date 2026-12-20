@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About</title>
+<link rel="icon" href="/web/logo-small.png" type="image/png">
+<link rel="stylesheet" href="/web/style.css">
+</head>
+<body>
+<header><a href="/"><img src="/web/logo.svg" alt="Home"></a></header>
+<main><div class="panel">
+<h1>About this site</h1>
+<p style="margin-top:16px">This is a class site for making projects. It is not run by, connected to, or endorsed by the Scratch Foundation or MIT.</p>
+<p>The project editor is <a href="https://github.com/scratchfoundation/scratch-editor">scratch-editor</a> version 16.1.0 by the Scratch Foundation, used under the <a href="https://www.gnu.org/licenses/agpl-3.0.html">GNU AGPL v3</a>. Scratch is free at scratch.mit.edu.</p>
+<p id="source">The class site around it uses the same license. Ask your teacher for its source code.</p>
+</div></main>
+<script type="module">
+import {api, el} from '/web/common.js';
+const {sourceUrl} = await api('/api/site');
+if (/^https:\/\//.test(sourceUrl)) {
+    document.getElementById('source').replaceChildren('The class site around it uses the same license. ', el('a', {href: sourceUrl}, 'Get its source code'), '.');
+}
+</script>
+</body></html>

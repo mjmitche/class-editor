@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in</title>
+<link rel="icon" href="/web/logo-small.png" type="image/png">
+<link rel="stylesheet" href="/web/style.css">
+</head>
+<body>
+<header><img src="/web/logo.svg" alt=""></header>
+<main><img class="crest" src="/web/logo.png" alt="">
+<form class="panel narrow">
+<h1>Sign in</h1>
+<label>Username <input name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required autofocus></label>
+<label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+<p class="error" role="alert"></p>
+<button class="main">Sign in</button>
+<p class="soft" style="margin:16px 0 0">Forgot your password? Ask your teacher to reset it.</p>
+</form></main>
+<footer><a href="/about">About and source code</a></footer>
+<script type="module">
+import {api} from '/web/common.js';
+const form = document.querySelector('form');
+form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const button = form.querySelector('button');
+    button.disabled = true;
+    try {
+        await api('/api/login', {method: 'POST', body: Object.fromEntries(new FormData(form))});
+        // Only ever continue to the editor, never to an address from a link
+        const next = new URLSearchParams(location.search).get('next') ?? '';
+        location.href = /^\/editor(\?id=\d+)?$/.test(next) ? next : '/';
+    } catch (err) {
+        form.querySelector('.error').textContent = err.message;
+        button.disabled = false;
+    }
+});
+</script>
+</body></html>

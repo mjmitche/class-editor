@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teacher</title>
+<link rel="icon" href="/web/logo-small.png" type="image/png">
+<link rel="stylesheet" href="/web/style.css">
+</head>
+<body>
+<header></header>
+<main>
+<div class="tabs" role="tablist">
+<button role="tab" id="tab-projects" aria-controls="projects" aria-selected="true">Projects</button>
+<button role="tab" id="tab-students" aria-controls="students" aria-selected="false">Students</button>
+</div>
+<p class="error" role="alert" hidden></p>
+<section id="projects" role="tabpanel" aria-labelledby="tab-projects">
+<div class="row spread"><h1>Projects</h1><a class="button main" href="/editor">New project of my own</a></div>
+<div class="row" style="margin-bottom:20px">
+<label>Class <select id="class"></select></label>
+<label>Find <input id="find" type="search" placeholder="Student or title"></label>
+<label><input id="deleted" type="checkbox"> Show deleted</label>
+</div>
+<div class="grid"></div>
+<p class="panel empty" id="no-projects" hidden>No projects match. Student projects show up here as soon as they start one.</p>
+</section>
+<section id="students" role="tabpanel" aria-labelledby="tab-students" hidden>
+<div class="row spread"><h1>Students</h1><button class="main" id="add">Add students</button></div>
+<div class="scroll"><table><thead><tr><th>Username</th><th>Class</th><th>Projects</th><th></th></tr></thead><tbody></tbody></table></div>
+<p class="panel empty" id="no-students" hidden>No students yet. Choose Add students to paste in a class list.</p>
+</section>
+</main>
+<footer><a href="/about">About and source code</a></footer>
+<script type="module" src="/web/teacher.js"></script>
+</body></html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Set up</title>
+<link rel="icon" href="/web/logo-small.png" type="image/png">
+<link rel="stylesheet" href="/web/style.css">
+</head>
+<body>
+<header><img src="/web/logo.svg" alt=""></header>
+<main><form class="panel narrow">
+<h1>Create your teacher account</h1>
+<label>Username <input name="username" autocomplete="username" autocapitalize="none" required autofocus></label>
+<label>Password, 10 characters or more <input name="password" type="password" autocomplete="new-password" minlength="10" required></label>
+<p class="error" role="alert"></p>
+<button class="main">Create account</button>
+</form></main>
+<script type="module">
+import {api} from '/web/common.js';
+const form = document.querySelector('form');
+form.addEventListener('submit', async e => {
+    e.preventDefault();
+    try {
+        const code = new URLSearchParams(location.search).get('code');
+        await api('/api/setup', {method: 'POST', body: {code, ...Object.fromEntries(new FormData(form))}});
+        location.href = '/';
+    } catch (err) {
+        form.querySelector('.error').textContent = err.message;
+    }
+});
+</script>
+</body></html>

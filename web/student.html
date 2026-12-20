@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My projects</title>
+<link rel="icon" href="/web/logo-small.png" type="image/png">
+<link rel="stylesheet" href="/web/style.css">
+</head>
+<body>
+<header></header>
+<main>
+<div class="row spread"><h1>My projects</h1><a class="button main" href="/editor">New project</a></div>
+<p class="error" role="alert" hidden></p>
+<div class="grid"></div>
+<div class="panel empty" hidden><p>You don't have any projects yet.</p><a class="button main" href="/editor">Make your first project</a></div>
+</main>
+<footer><a href="/about">About and source code</a></footer>
+<script type="module">
+import {api, card, header} from '/web/common.js';
+const $ = s => document.querySelector(s);
+const load = async () => {
+    const projects = await api('/api/projects');
+    $('.grid').replaceChildren(...projects.map(p => card(p, {reload: load, mine: true})));
+    $('.empty').hidden = projects.length > 0;
+};
+try {
+    await header();
+    await load();
+} catch (e) {
+    $('.error').hidden = false;
+    $('.error').textContent = e.message;
+}
+// Coming back with the Back button should show the newest saves
+addEventListener('pageshow', e => e.persisted && load());
+</script>
+</body></html>
